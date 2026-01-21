@@ -1,0 +1,20 @@
+services:
+  itsm-integration:
+    image: itsm-integration
+
+    environment:
+      SPRING_DATA_MONGODB_URI: "mongodb://salesforceUser:salesforce123@mongodb:27017/salesforcedb?authSource=salesforcedb"
+      SERVER_PORT: "8081"
+    ports:
+      - "8081:8081"
+    volumes:
+      - spring_logs:/app/logs
+    networks:
+      - spring-mongo-net
+
+networks:
+  spring-mongo-net:
+    external: true
+
+volumes:
+  spring_logs:
